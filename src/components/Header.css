@@ -1,0 +1,158 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #141414;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    color: #ffffff;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #0b0b0b;
+    height: 68px;
+    padding: 0 4%;
+    border-bottom: 1px solid #1a1a1a;
+}
+
+/* Ліва частина: логотип + меню */
+.navbar-left {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-links a {
+    color: #e5e5e5;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #b3b3b3;
+}
+
+.nav-links a.active {
+    color: #ffffff;
+    font-weight: 500;
+}
+
+/* Права частина: пошук + іконки + профіль */
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Поле пошуку */
+.search-box {
+    display: flex;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    padding: 5px 10px;
+    width: 240px;
+    height: 34px;
+}
+
+.search-icon {
+    color: #ffffff;
+    margin-right: 10px;
+    flex-shrink: 0;
+}
+
+.search-box input {
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-size: 14px;
+    width: 100%;
+    outline: none;
+    caret-color: #ffffff;
+}
+
+.clear-btn {
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    margin-left: 6px;
+}
+
+.clear-btn:hover {
+    opacity: 0.75;
+}
+
+/* Посилання CHILDREN та іконки */
+.children-link {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+}
+
+.children-link:hover {
+    color: #b3b3b3;
+}
+
+.icon-btn {
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    padding: 0;
+}
+
+.icon-btn:hover {
+    opacity: 0.8;
+}
+
+/* Меню профілю */
+.profile-menu {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.avatar {
+    display: flex;
+    align-items: center;
+}
+
+.caret {
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid #ffffff;
+    transition: transform 0.2s ease;
+}
+
+.profile-menu:hover .caret {
+    transform: rotate(180deg);
+}
