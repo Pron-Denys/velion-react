@@ -9,6 +9,7 @@ function Nav() {
             <NavLink to="/Movies">Movies</NavLink>
             <NavLink to="/New&Popular">New & Popular</NavLink>
             <NavLink to="/WatchAgain">WatchAgain</NavLink>
+            <NavLink to="/Account">Account</NavLink>
         </nav>
     )
 }

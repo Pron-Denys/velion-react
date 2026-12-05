@@ -1,0 +1,265 @@
+.account-page {
+  max-width: 960px;
+  margin: 40px auto;
+  padding: 0 24px 48px;
+  color: #ffffff;
+}
+
+.account-title {
+  margin: 0 0 24px;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.account-section {
+  padding: 28px;
+  margin-bottom: 28px;
+  background-color: #141414;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+}
+
+.account-section-title {
+  margin: 0 0 20px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8c8c8c;
+}
+
+.account-content {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 36px;
+  align-items: start;
+}
+
+.account-avatar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.account-avatar img {
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.account-avatar img:hover {
+  border-color: #ffffff;
+}
+
+.account-registered {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #8c8c8c;
+}
+
+.account-fields {
+  display: flex;
+  flex-direction: column;
+}
+
+.field-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.field-row:first-child {
+  padding-top: 0;
+}
+
+.field-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.field-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: #8c8c8c;
+}
+
+.field-value {
+  font-size: 15px;
+  color: #f3f3f3;
+  word-break: break-word;
+}
+
+.field-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  font-size: 15px;
+  font-family: inherit;
+  color: #ffffff;
+  background-color: #222222;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 4px;
+  outline: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.field-input:focus {
+  border-color: #e50914;
+  background-color: #2c2c2c;
+}
+
+.field-error {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #f87171;
+}
+
+.field-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.field-btn {
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #d4d4d4;
+  background-color: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.field-btn:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.field-btn--save {
+  color: #ffffff;
+  background-color: #e50914;
+  border-color: #e50914;
+  font-weight: 600;
+}
+
+.field-btn--save:hover {
+  background-color: #f6121d;
+  border-color: #f6121d;
+}
+
+.field-btn--cancel {
+  color: #a3a3a3;
+}
+
+@media (max-width: 680px) {
+  .account-content {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+/* Контейнер аватарки для ховер-оверлею */
+.avatar-wrapper {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.avatar-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.avatar-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.62);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.avatar-wrapper:hover .avatar-overlay,
+.avatar-wrapper:focus-within .avatar-overlay {
+  opacity: 1;
+}
+
+/* Підпис над значенням або інпутом */
+.field-row > p {
+  margin: 0;
+  min-width: 110px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #8c8c8c;
+}
+
+/* Компактні кнопки під іконки (олівець, галочка, хрестик) */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  color: #d4d4d4;
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.icon-btn:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.icon-btn--save {
+  color: #ffffff;
+  background-color: #e50914;
+  border-color: #e50914;
+}
+
+.icon-btn--save:hover {
+  background-color: #f6121d;
+  border-color: #f6121d;
+}
+
+.icon-btn--cancel {
+  color: #a3a3a3;
+}
+
+.icon-btn--cancel:hover {
+  color: #f87171;
+  border-color: rgba(248, 113, 113, 0.5);
+}
