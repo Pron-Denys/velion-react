@@ -1,30 +1,34 @@
 import { useState } from "react";
+import avatarList from "../../avatarList.json";
 
 type Props = {
-    path: string
+    path?: string,
+    onEdit: (state: boolean) => void
 }
 
-export const ImgAvatar = ({ path }: Props) => {
+export const ImgAvatar = ({ path, onEdit }: Props) => {
     const [isEditing, setIsEditing] = useState(false);
+    const imgSrc = avatarList.find((i) => (i.id === path));
     return (
         <div className="avatar-wrapper">
-            <img src={path} alt="avatar" />
+            <img src={imgSrc?.src} alt="avatar" />
             <div className="avatar-overlay">
-            {isEditing &&
-                <>
-                    <div className="field-actions">
-                        <button className="field-btn field-btn--save" type="button">Save</button>
-                        <button className="field-btn field-btn--cancel" type="button" onClick={() => { setIsEditing(false) }}>Cancel</button>
-                    </div>
+                {isEditing &&
+                    <>
+                        {onEdit(true)}
+                        <div className="field-actions">
+                            <button className="field-btn field-btn--save" type="button" onClick={() => { setIsEditing(false) }}>Save</button>
+                        </div>
 
-                </>
-            }
-            {!isEditing &&
-                <>
-                    <button className="icon-btn" type="button" onClick={() => { setIsEditing(true) }}>Edit</button>
-                </>
-            }
-        </div>
+                    </>
+                }
+                {!isEditing &&
+                    <>
+                        {onEdit(false)}
+                        <button className="icon-btn" type="button" onClick={() => { setIsEditing(true) }}>Edit</button>
+                    </>
+                }
+            </div>
         </div>
     );
 }

@@ -1,12 +1,12 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { axiosUserInfo } from '../../api/UserInfo';
 import type { UserMap } from '../../api/UserInfo';
 import { axiosUpdateInfo } from '../../api/UpdateInfo';
 import { ImgAvatar } from './ImgAvatar';
 import { AreaUserData } from './AreaUserData';
-import { queryClient } from "../../main"
-import alter from "../../assets/alter.jpg";
+import { queryClient } from "../../main";
+import { AvatarChangeList } from './AvatarChangeList';
 
 import "./AccountPage.css"
 
@@ -33,6 +33,8 @@ export const AccountInfo = () => {
         onError: (e) => { console.log(e) }
     }
     );
+
+    const [isAvatarEdit, setAvatarEdit] = useState(false);
 
     useEffect(() => {
         if (data) console.log('User info loaded:', Object.keys(data).length);
@@ -64,14 +66,23 @@ export const AccountInfo = () => {
         await updateUserMutation.mutateAsync(newData);
     }
 
+    const updateAvatar = async (id: string) => {
+        if (!data) return;
+        if(data?.avatar === id) return;
+
+        const newData: UserMap = { ...data, avatar: id };
+        await updateUserMutation.mutateAsync(newData);
+    }
+
     return (
         <div className='account-page'>
             {isFetching && <p className="fetching">Оновлення...</p>}
             <div className='account-content'>
                 <div className='account-avatar'>
-                    <ImgAvatar path={data?.avatar ?? alter} />
+                    <ImgAvatar path={data?.avatar} onEdit={setAvatarEdit} />
                     <p className='account-registered'>Member since {data?.registeredAt}</p>
                 </div>
+                {!isAvatarEdit ? 
                 <div className='account-fields'>
                     <AreaUserData
                         value={data?.Nickname ?? "Nickname"}
@@ -99,7 +110,10 @@ export const AccountInfo = () => {
                         onEdit={handlephoneChange}
                         isValid={isValidPhone}
                     />
-                </div>
+                </div> 
+                :
+                <AvatarChangeList id={data?.avatar} setId={updateAvatar}/>
+                }
             </div>
         </div>
     );
