@@ -1,0 +1,108 @@
+{
+  "items": [
+    {
+      "id": 1,
+      "contentType": "Movie",
+      "name": "Orbital Drift",
+      "description": "Екіпаж дослідницького судна втрачає зв’язок біля невідомої аномалії.",
+      "releaseYear": 2024,
+      "poster": "https://example.com/posters/orbital-drift.jpg",
+      "trailer": "https://example.com/trailers/orbital-drift.mp4",
+      "genreId": 1,
+      "genreName": "Sci-Fi",
+      "isAvailable": true,
+      "fullVideoUrl": "https://example.com/videos/orbital-drift.mp4"
+    },
+    {
+      "id": 2,
+      "contentType": "Movie",
+      "name": "Last Winter in Gdansk",
+      "description": "Історія двох братів, які зустрічаються через п’ятнадцять років.",
+      "releaseYear": 2023,
+      "poster": "https://example.com/posters/last-winter.jpg",
+      "trailer": "https://example.com/trailers/last-winter.mp4",
+      "genreId": 2,
+      "genreName": "Drama",
+      "isAvailable": true,
+      "fullVideoUrl": "https://example.com/videos/last-winter.mp4"
+    },
+    {
+      "id": 3,
+      "contentType": "Movie",
+      "name": "Glass Alibi",
+      "description": "Нічний диспетчер стає свідком злочину через камеру спостереження.",
+      "releaseYear": 2025,
+      "poster": "https://example.com/posters/glass-alibi.jpg",
+      "trailer": null,
+      "genreId": 3,
+      "genreName": "Thriller",
+      "isAvailable": true,
+      "fullVideoUrl": "https://example.com/videos/glass-alibi.mp4"
+    },
+    {
+      "id": 4,
+      "contentType": "Movie",
+      "name": "Iron Meridian",
+      "description": "Спецпідрозділ намагається зупинити контрабанду енергоядер.",
+      "releaseYear": 2022,
+      "poster": "https://example.com/posters/iron-meridian.jpg",
+      "trailer": "https://example.com/trailers/iron-meridian.mp4",
+      "genreId": 4,
+      "genreName": "Action",
+      "isAvailable": true,
+      "fullVideoUrl": "https://example.com/videos/iron-meridian.mp4"
+    },
+    {
+      "id": 5,
+      "contentType": "Movie",
+      "name": "Echoes of Titan",
+      "description": "Колоністи супутника Сатурна стикаються з технічною кризою під час бурі.",
+      "releaseYear": 2024,
+      "poster": "https://example.com/posters/echoes-of-titan.jpg",
+      "trailer": "https://example.com/trailers/echoes-of-titan.mp4",
+      "genreId": 1,
+      "genreName": "Sci-Fi",
+      "isAvailable": true,
+      "fullVideoUrl": "https://example.com/videos/echoes-of-titan.mp4"
+    },
+    {
+      "id": 101,
+      "contentType": "Series",
+      "name": "Chronicles of Sector 7",
+      "description": "Науково-фантастичний серіал про станцію на орбіті.",
+      "releaseYear": 2024,
+      "poster": "https://example.com/posters/sector-7.jpg",
+      "trailer": "https://example.com/trailers/sector-7.mp4",
+      "genreId": 1,
+      "genreName": "Sci-Fi",
+      "isAvailable": true,
+      "fullVideoUrl": null
+    },
+    {
+      "id": 102,
+      "contentType": "Series",
+      "name": "Cold Harbor",
+      "description": "Детективна драма у портовому місті.",
+      "releaseYear": 2023,
+      "poster": "https://example.com/posters/cold-harbor.jpg",
+      "trailer": null,
+      "genreId": 2,
+      "genreName": "Drama",
+      "isAvailable": true,
+      "fullVideoUrl": null
+    },
+    {
+      "id": 103,
+      "contentType": "Series",
+      "name": "Zero Signal",
+      "description": "Техно-трилер про команду кібербезпеки.",
+      "releaseYear": 2025,
+      "poster": "https://example.com/posters/zero-signal.jpg",
+      "trailer": "https://example.com/trailers/zero-signal.mp4",
+      "genreId": 3,
+      "genreName": "Thriller",
+      "isAvailable": true,
+      "fullVideoUrl": null
+    }
+  ]
+}

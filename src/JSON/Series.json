@@ -1,0 +1,40 @@
+{
+  "id": 101,
+  "contentType": "Series",
+  "name": "Chronicles of Sector 7",
+  "description": "Науково-фантастичний серіал про станцію на орбіті.",
+  "releaseYear": 2024,
+  "poster": "https://example.com/posters/sector-7.jpg",
+  "trailer": "https://example.com/trailers/sector-7.mp4",
+  "genreId": 1,
+  "genreName": "Sci-Fi",
+  "isAvailable": true,
+  "seasons": [
+    {
+      "id": 1,
+      "seasonNumber": 1,
+      "name": "Сезон 1",
+      "description": "Перший сезон Chronicles of Sector 7",
+      "episodes": [
+        {
+          "id": 1,
+          "episodeNumber": 1,
+          "name": "Тиша в ефірі",
+          "episodeVideoUrl": "https://example.com/videos/s7-s01e01.mp4"
+        },
+        {
+          "id": 2,
+          "episodeNumber": 2,
+          "name": "Гравітаційний зсув",
+          "episodeVideoUrl": "https://example.com/videos/s7-s01e02.mp4"
+        },
+        {
+          "id": 3,
+          "episodeNumber": 3,
+          "name": "Чорний ящик",
+          "episodeVideoUrl": "https://example.com/videos/s7-s01e03.mp4"
+        }
+      ]
+    }
+  ]
+}

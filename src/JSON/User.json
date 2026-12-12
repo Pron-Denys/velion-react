@@ -1,0 +1,9 @@
+{
+  "id": 1,
+  "nickname": "viewer_demo",
+  "email": "viewer@example.com",
+  "phone": "+380501234567",
+  "avatar": null,
+  "role": "Viewer",
+  "registeredAt": "2026-12-12T19:45:00Z"
+}
