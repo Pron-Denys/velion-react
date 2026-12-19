@@ -1,6 +1,7 @@
 .netflix-footer {
   background-color: #0b0b0b;
   padding: 50px 4% 60px;
+  border-top: 1px solid #1a1a1a;
 }
 
 .footer-container {

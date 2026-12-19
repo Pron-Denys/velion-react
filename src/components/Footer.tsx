@@ -42,7 +42,7 @@ function Footer() {
                 </ul>
             </div>
             <SelectLanguage />
-            <p className="footer-country">Netflix Sweden</p>
+            <p className="footer-country">Velion</p>
         </div>
     </footer>
     )

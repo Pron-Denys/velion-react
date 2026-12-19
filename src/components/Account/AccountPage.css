@@ -3,6 +3,8 @@
   margin: 40px auto;
   padding: 0 24px 48px;
   color: #ffffff;
+  min-height: 100vh;
+  padding: 48px 4% 80px;
 }
 
 .account-title {

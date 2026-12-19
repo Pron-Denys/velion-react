@@ -1,0 +1,62 @@
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background-color: rgba(0, 0, 0, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  overflow-y: auto;
+  backdrop-filter: blur(4px);
+}
+
+.modal-panel {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 10px;
+  background-color: #181818;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9);
+  color: #ffffff;
+}
+
+.modal-close {
+  position: sticky;
+  top: 1rem;
+  margin-left: auto;
+  margin-right: 1rem;
+  margin-bottom: -3rem; /* тримаємо кнопку поверх верхнього краю hero */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background-color: #181818;
+  color: #ffffff;
+  font-size: 1.15rem;
+  cursor: pointer;
+  z-index: 20;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.modal-close:hover {
+  background-color: #e50914;
+  border-color: #e50914;
+  transform: scale(1.05);
+}
+
+/* Перевизначаємо висоту hero тільки всередині модалки */
+.modal-panel .details-page {
+  min-height: auto;
+  background-color: transparent;
+}
+
+.modal-panel .details-hero {
+  min-height: 460px;
+  border-radius: 10px;
+}

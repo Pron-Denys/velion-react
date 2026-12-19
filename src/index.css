@@ -1,0 +1,65 @@
+:root {
+  --bg-base: #141414;
+  --bg-elevated: #181818;
+  --bg-header: #0b0b0b;
+  --accent-glow: rgba(229, 9, 20, 0.08);
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background-color: var(--bg-base);
+  color: #ffffff;
+}
+
+/* Атмосферний фон для індекс-сторінки / каталогу */
+.netflix-bg {
+  position: relative;
+  min-height: 100%;
+  background:
+    radial-gradient(
+      ellipse 85% 42% at 50% 0%,
+      var(--accent-glow) 0%,
+      rgba(20, 20, 20, 0) 70%
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(11, 11, 11, 0.72) 0%,
+      var(--bg-base) 220px,
+      var(--bg-base) 100%
+    );
+}
+
+/* Легка віньєтка по краях (опційно, без впливу на скрол) */
+.netflix-bg::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.45);
+}
+
+:root {
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Manrope", var(--font-sans);
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.movies-brand-title,
+.catalog-hero__title {
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
+}
+
+.movies-title {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
