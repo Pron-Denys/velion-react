@@ -1,8 +1,9 @@
 import axios from 'axios';
 import type { MediaResponse } from "../types/MoviesType";
 
+const API_BASE_URL = "http://localhost:5122/api";
 
 export async function axiosMoviesInfo(): Promise<MediaResponse> {
-    const res = await axios.get("/JSON/Media.json");
+    const res = await axios.get(`${API_BASE_URL}/mediacontent`);
     return res.data;
 }

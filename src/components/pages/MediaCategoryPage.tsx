@@ -13,10 +13,10 @@ type MoviesPageProps = {
 };
 
 const SECTION_TITLES: Record<ContentType, string> = {
-    Movie: "Усі фільми",
-    Series: "Усі серіали",
-    Animation: "Усі мультфільми",
-    Anime: "Усе аніме",
+    movie: "Усі фільми",
+    series: "Усі серіали",
+    animation: "Усі мультфільми",
+    anime: "Усе аніме",
 };
 
 export const MediaCategoryPage = ({ type, title }: MoviesPageProps) => {

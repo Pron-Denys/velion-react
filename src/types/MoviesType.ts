@@ -1,4 +1,4 @@
-export type ContentType = "Movie" | "Series" | "Animation" | "Anime";
+export type ContentType = "movie" | "series" | "animation" | "anime";
 
 export type Movie = {
   id: number;

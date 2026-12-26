@@ -7,10 +7,10 @@ import { MoviesSection } from "../sections/MoviesSection";
 import "../styles/ShowMovies.css";
 
 const SECTION_CONFIG: ReadonlyArray<{ type: ContentType; title: string }> = [
-    { type: "Movie", title: "Фільми" },
-    { type: "Series", title: "Серіали" },
-    { type: "Animation", title: "Мультфільми" },
-    { type: "Anime", title: "Аніме" },
+    { type: "movie", title: "Фільми" },
+    { type: "series", title: "Серіали" },
+    { type: "animation", title: "Мультфільми" },
+    { type: "anime", title: "Аніме" },
 ];
 
 export const HomeCatalog = () => {
@@ -25,10 +25,10 @@ export const HomeCatalog = () => {
 
     const groupedByType = useMemo(() => {
         const map: Record<ContentType, Movie[]> = {
-            Movie: [],
-            Series: [],
-            Animation: [],
-            Anime: [],
+            movie: [],
+            series: [],
+            animation: [],
+            anime: [],
         };
 
         for (const item of data?.items ?? []) {
