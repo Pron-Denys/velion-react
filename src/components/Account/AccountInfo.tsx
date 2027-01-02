@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { axiosUserInfo } from '../../api/UserInfo';
-import type { UserMap } from '../../api/UserInfo';
+import type { UserProfile } from '../../api/UpdateInfo';
 import { axiosUpdateInfo } from '../../api/UpdateInfo';
 import { ImgAvatar } from './ImgAvatar';
 import { AreaUserData } from './AreaUserData';
@@ -10,7 +10,7 @@ import { AvatarChangeList } from './AvatarChangeList';
 
 import "./AccountPage.css"
 
-const emailRegex: RegExp = /^(?:\+?38)?0\d{9}$/;
+const emailRegex: RegExp = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 const internationalPhoneRegex = /^\+?[1-9]\d{9,14}$/;
 
@@ -29,7 +29,12 @@ export const AccountInfo = () => {
 
     const updateUserMutation = useMutation({
         mutationFn: axiosUpdateInfo,
-        onSuccess: (updatedData) => { queryClient.setQueryData(['userInfo'], updatedData) },
+        onSuccess: async (updatedData) => {
+            queryClient.setQueryData<UserProfile>(['userInfo', updatedData.id], (prev) =>
+                prev ? { ...prev, ...updatedData } : updatedData
+            );
+            await queryClient.invalidateQueries({ queryKey: ['userInfo'] });
+        },
         onError: (e) => { console.log(e) }
     }
     );
@@ -45,34 +50,64 @@ export const AccountInfo = () => {
 
     const handleNicknameChange = async (text: string) => {
         if (!data) return;
-        if (data.Nickname === text) return;
-        const newData: UserMap = { ...data, Nickname: text };
-        await updateUserMutation.mutateAsync(newData);
-    }
+        const trimmed = text.trim();
+        if (!trimmed || data.nickname === trimmed) return;
+
+        await updateUserMutation.mutateAsync({
+            id: data.id,
+            nickname: trimmed,
+            email: data.email,
+            phone: data.phone,
+            avatar: data.avatar ?? null,
+        });
+    };
 
     const handleEmailChange = async (text: string) => {
         if (!data) return;
-        if (data.email === text) return;
+        const trimmed = text.trim();
+        if (!trimmed || data.email === trimmed) return;
 
-        const newData: UserMap = { ...data, email: text };
-        await updateUserMutation.mutateAsync(newData);
-    }
+        await updateUserMutation.mutateAsync({
+            id: data.id,
+            nickname: data.nickname,
+            email: trimmed,
+            phone: data.phone,
+            avatar: data.avatar ?? null,
+        });
+    };
 
     const handlephoneChange = async (text: string) => {
         if (!data) return;
-        if (data.phone === text) return;
+        const trimmed = text.trim();
+        if (!trimmed || data.phone === trimmed) return;
 
-        const newData: UserMap = { ...data, phone: text };
-        await updateUserMutation.mutateAsync(newData);
-    }
+        await updateUserMutation.mutateAsync({
+            id: data.id,
+            nickname: data.nickname,
+            email: data.email,
+            phone: trimmed,
+            avatar: data.avatar ?? null,
+        });
+    };
 
-    const updateAvatar = async (id: string) => {
+    const updateAvatar = async (avatarId: string) => {
         if (!data) return;
-        if(data?.avatar === id) return;
+        const trimmed = avatarId.trim();
+        if (!trimmed || data.avatar === trimmed) {
+            setAvatarEdit(false);
+            return;
+        }
 
-        const newData: UserMap = { ...data, avatar: id };
-        await updateUserMutation.mutateAsync(newData);
-    }
+        await updateUserMutation.mutateAsync({
+            id: data.id,
+            nickname: data.nickname,
+            email: data.email,
+            phone: data.phone,
+            avatar: trimmed,
+        });
+
+        setAvatarEdit(false);
+    };
 
     return (
         <div className='account-page'>
@@ -80,39 +115,39 @@ export const AccountInfo = () => {
             <div className='account-content'>
                 <div className='account-avatar'>
                     <ImgAvatar path={data?.avatar} onEdit={setAvatarEdit} />
-                    <p className='account-registered'>Member since {data?.registeredAt}</p>
+                    <p className='account-registered'>Member since {data ? new Intl.DateTimeFormat('uk-UA').format(new Date(data.registeredAt)) : ''}</p>
                 </div>
-                {!isAvatarEdit ? 
-                <div className='account-fields'>
-                    <AreaUserData
-                        value={data?.Nickname ?? "Nickname"}
-                        type='text'
-                        label="NickName"
-                        textError="Мінімум 4 символи"
-                        onEdit={handleNicknameChange}
-                        isValid={(text: string) => text.trim().length >= 3 ? true : false}
-                    />
+                {!isAvatarEdit ?
+                    <div className='account-fields'>
+                        <AreaUserData
+                            value={data?.nickname ?? "Nickname"}
+                            type='text'
+                            label="NickName"
+                            textError="Мінімум 4 символи"
+                            onEdit={handleNicknameChange}
+                            isValid={(text: string) => text.trim().length >= 3 ? true : false}
+                        />
 
-                    <AreaUserData
-                        value={data?.email ?? "email"}
-                        type='email'
-                        label="Email"
-                        textError="Некоректний формат email"
-                        onEdit={handleEmailChange}
-                        isValid={(text: string) => emailRegex.test(text)}
-                    />
+                        <AreaUserData
+                            value={data?.email ?? "email"}
+                            type='email'
+                            label="Email"
+                            textError="Некоректний формат email"
+                            onEdit={handleEmailChange}
+                            isValid={(text: string) => emailRegex.test(text)}
+                        />
 
-                    <AreaUserData
-                        value={data?.phone ?? "phone"}
-                        type='text'
-                        label="Phone"
-                        textError="Некоректний формат номеру"
-                        onEdit={handlephoneChange}
-                        isValid={isValidPhone}
-                    />
-                </div> 
-                :
-                <AvatarChangeList id={data?.avatar} setId={updateAvatar}/>
+                        <AreaUserData
+                            value={data?.phone ?? "phone"}
+                            type='text'
+                            label="Phone"
+                            textError="Некоректний формат номеру"
+                            onEdit={handlephoneChange}
+                            isValid={isValidPhone}
+                        />
+                    </div>
+                    :
+                    <AvatarChangeList id={data?.avatar} setId={updateAvatar} />
                 }
             </div>
         </div>
